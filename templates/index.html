@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RefAgent • Multi-Language AI Refactoring</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-bg">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+        <div class="gradient-circle circle-3"></div>
+    </div>
+
+    <!-- Simple Header (Navbar Removed) -->
+    <div class="simple-header">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <h1>Ref<span class="accent">Agent</span></h1>
+            <span class="badge">MSc AI 2026</span>
+        </div>
+        <div class="header-status">
+            <span class="status-dot"></span>
+            <span class="status-text">System Ready</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="glow">Automated Code Refactoring</h1>
+            <p class="subtitle">using <span class="gradient-text">Program Analysis</span> & <span class="gradient-text">Multi-Agent AI</span></p>
+            <div class="hero-badges">
+                <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                <span class="tech-badge"><i class="fab fa-java"></i> Java</span>
+                <span class="tech-badge"><i class="fas fa-robot"></i> 4 Agents</span>
+                <span class="tech-badge"><i class="fas fa-brain"></i> Ollama</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card glass">
+                <i class="fas fa-code"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="total-checks">0</span>
+                    <span class="stat-label">Total Checks</span>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="total-errors">0</span>
+                    <span class="stat-label">Errors Found</span>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="success-rate">0%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="avg-time">0ms</span>
+                    <span class="stat-label">Avg Time</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid - 2 Columns -->
+        <div class="main-grid">
+            <!-- LEFT PANEL - Code Editor (BIGGER) -->
+            <div class="left-panel">
+                <div class="card glass">
+                    <div class="card-header">
+                        <h2><i class="fas fa-pen-fancy"></i> Code Editor</h2>
+                        <div class="header-controls">
+                            <div class="language-selector">
+                                <i class="fas fa-globe"></i>
+                                <select id="language" class="language-select">
+                                    <option value="python" selected>Python 🐍</option>
+                                    <option value="java">Java ☕</option>
+                                </select>
+                            </div>
+                            <button class="icon-btn" onclick="loadPythonExample()" title="Python Example">
+                                <i class="fab fa-python"></i>
+                            </button>
+                            <button class="icon-btn" onclick="loadJavaExample()" title="Java Example">
+                                <i class="fab fa-java"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- BIG Code Editor -->
+                    <div class="code-editor-wrapper">
+                        <textarea id="code-input" class="code-editor" placeholder="# Write your code here..." spellcheck="false"></textarea>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="code-stats">
+                            <span><i class="fas fa-align-left"></i> <span id="line-count">0</span> lines</span>
+                            <span><i class="fas fa-font"></i> <span id="char-count">0</span> chars</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary" onclick="formatCode()">
+                                <i class="fas fa-magic"></i> Format
+                            </button>
+                            <button class="btn btn-primary" onclick="checkSyntax()">
+                                <i class="fas fa-search"></i> Check
+                            </button>
+                            <button class="btn btn-accent" onclick="refactorCode()">
+                                <i class="fas fa-wand-magic"></i> Refactor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL - Refactored Code (BIGGER) -->
+            <div class="right-panel">
+                <div class="card glass">
+                    <div class="card-header">
+                        <h2><i class="fas fa-code-branch"></i> Refactored Code</h2>
+                        <div class="header-controls">
+                            <button class="icon-btn" onclick="copyRefactored()" title="Copy">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="icon-btn" onclick="downloadRefactored()" title="Download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="icon-btn" onclick="clearCode()" title="Clear">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- BIG Output Area -->
+                    <div class="output-wrapper">
+                        <pre><code id="refactored-output" class="language-python"></code></pre>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="card glass result-card" id="result-card" style="display: none;">
+                    <div class="result-header">
+                        <h2><i class="fas fa-clipboard-check"></i> <span id="result-title">Result</span></h2>
+                        <button class="icon-btn" onclick="closeResult()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="result-content" class="result-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="card glass history-card">
+            <div class="card-header">
+                <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                <button class="icon-btn" onclick="clearHistory()" title="Clear History">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">
+                    <i class="fas fa-inbox"></i>
+                    <p>No history yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>RefAgent • Multi-Agent Code Refactoring • MSc AI 2026</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
